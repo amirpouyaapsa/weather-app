@@ -9,12 +9,60 @@
     <!-- <script src="js/app.js"></script> -->
     <script src="js/app.js" defer></script>
 </head>
+    
 <body>
-    <main>
-        <h1 id="title">اپلیکیشن آب و هوا</h1>
-        <p id="message">در حال آماده سازی...</p>
-        <p class="designer">Designed by AmirPouya</p>
-    </main>
+    <div class="weather-app">
+
+        <!-- Header -->
+        <header class="weather-header">
+
+            <div class="current-date">
+                سه‌شنبه ۱۴ شهریور
+            </div>
+
+            <div class="current-location">
+
+                <img src="pic/location.svg" alt="موقعیت مکانی">
+                <input
+                    type="text"
+                    placeholder="تهران، تهران"
+                >
+            </div>
+
+        </header>
+
+        <!-- Current Weather -->
+        <main class="current-weather">
+
+            <div class="weather-icon">
+                <img src="pic/weather.svg" alt="Sun, Cloud and Rain">
+            </div>
+
+            <div class="temperature" id="current-temperature">
+                ۱۴°
+            </div>
+
+            <div class="weather-condition" id="current-condition">
+                باران ملایم
+            </div>
+
+            <div class="temperature-range">
+
+                <div class="max-temperature">
+                    <span id="current-max">۲۱°</span>
+                    <span>حداکثر</span>
+                </div>
+
+                <div class="min-temperature">
+                    <span id="current-min">۱۷°</span>
+                    <span>حداقل</span>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
     <!-- <script src="js/app.js"></script> -->
 </body>
 </html>
