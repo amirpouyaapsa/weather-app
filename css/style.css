@@ -29,7 +29,7 @@ body {
     background-color: #dedede;
 }
 
-.weather-app {
+.weather {
     position: relative;
     width: 100%;
     min-height: 100vh;
@@ -44,7 +44,7 @@ body {
     );
 }
 
-.weather-app::before {
+.weather::before {
     content: "";
     position: absolute;
     width: 120%;
@@ -57,7 +57,7 @@ body {
     transform: rotate(-3deg);
 }
 
-.weather-app::after {
+.weather::after {
     content: "";
     position: absolute;
     width: 120%;
@@ -70,7 +70,7 @@ body {
     transform: rotate(3deg);
 }
 
-.weather-header {
+.weather__header {
     position: relative;
     z-index: 1;
 
@@ -83,13 +83,13 @@ body {
     color: white;
 }
 
-.current-date {
+.weather__date {
     direction: rtl;
     font-size: 24px;
     font-weight: 300;
 }
 
-.current-location {
+.weather__location {
     direction: rtl;
 
     display: flex;
@@ -106,12 +106,12 @@ body {
     font-weight: 400;
 }
 
-.current-location img {
+.weather__location img {
     width: 24px;
     height: 24px;
 }
 
-.current-location input {
+.weather__location input {
     font-family: "MyVazirmatn", sans-serif;
     font-size: 16px;
     color: white;
@@ -124,18 +124,18 @@ body {
     width: 100%;
 }
 
-.current-location input::placeholder {
+.weather__location input::placeholder {
     color: rgba(255, 255, 255, 0.7);
 }
 
-.current-weather {
+.weather__current {
     position: relative;
     z-index: 1;
 
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 24px;
 
     width: 300px;
     margin-top: 40px;
@@ -146,7 +146,7 @@ body {
     text-align: center;
 }
 
-.weather-icon {
+.weather__icon {
     width: 200px;
     height: 200px;
 
@@ -155,24 +155,24 @@ body {
     justify-content: center;
 }
 
-.weather-icon img {
+.weather__icon img {
     width: 240px;
     height: 240px;
     object-fit: contain;
 }
 
-.temperature {
+.weather__temperature {
     font-size: 36px;
     font-weight: 700;
     line-height: 2;
 }
 
-.weather-condition {
+.weather__condition {
     font-size: 18px;
     font-weight: 500;
 }
 
-.temperature-range {
+.weather__temperature-range {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -184,8 +184,7 @@ body {
     font-weight: 400;
 }
 
-.max-temperature,
-.min-temperature {
+.weather__temperature-item {
     display: flex;
     align-items: center;
     gap: 5px;

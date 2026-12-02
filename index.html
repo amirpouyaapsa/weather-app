@@ -6,52 +6,42 @@
     <title>آب‌وهوای امروز</title>
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
-    <!-- <script src="js/app.js"></script> -->
     <script src="js/app.js" defer></script>
 </head>
     
 <body>
-    <div class="weather-app">
-        <header class="weather-header">
-            <div class="current-date">
+    <div class="weather">
+        <header class="weather__header">
+            <div class="weather__date">
                 سه‌شنبه ۱۴ شهریور
             </div>
-
-            <div class="current-location">
+            <div class="weather__location">
                 <img src="pic/location.svg" alt="موقعیت مکانی">
                 <input type="text" placeholder="تهران، تهران">
             </div>
         </header>
 
-        <main class="current-weather">
-            <div class="weather-icon">
+        <main class="weather__current">
+            <div class="weather__icon">
                 <img src="pic/weather.svg" alt="Sun, Cloud and Rain">
             </div>
-
-            <div class="temperature" id="current-temperature">
+            <div class="weather__temperature" id="current-temperature">
                 ۱۴°
             </div>
-
-            <div class="weather-condition" id="current-condition">
+            <div class="weather__condition" id="current-condition">
                 باران ملایم
             </div>
-
-            <div class="temperature-range">
-
-                <div class="max-temperature">
+            <div class="weather__temperature-range">
+                <div class="weather__temperature-item">
                     <span id="current-max">۲۱°</span>
                     <span>حداکثر</span>
                 </div>
-
-                <div class="min-temperature">
+                <div class="weather__temperature-item">
                     <span id="current-min">۱۷°</span>
                     <span>حداقل</span>
                 </div>
-
             </div>
-
         </main>
-
     </div>
     <!-- <script src="js/app.js"></script> -->
 </body>
