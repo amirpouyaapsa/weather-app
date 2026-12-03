@@ -5,7 +5,7 @@ const weather = {
     city: "مشهد",
     temperature: 4,
     condition: "Sunny",
-    min_temp: 0,
+    min_temp: -5,
     max_temp: 15,
 };
 
