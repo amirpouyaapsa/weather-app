@@ -9,7 +9,7 @@ const weather = {
     max_temp: "۲۱",
 };
 
-function showWeather(data){
+function renderCurrent(data){
     const cityElement = document.querySelector("#city");
     cityElement.value = data.city;
     const tempElement = document.querySelector("#temperature");
@@ -23,5 +23,5 @@ function showWeather(data){
     maxtempElement.textContent = `${data.max_temp}°`;
 }
 
-showWeather(weather)
+renderCurrent(weather)
 
