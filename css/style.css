@@ -7,6 +7,10 @@
     font-display: swap;
 }
 
+:root {
+    --color-header: white;
+}
+
 button,
 input,
 textarea,
@@ -26,7 +30,7 @@ body {
     min-height: 100vh;
     margin: 0;
     font-family: "MyVazirmatn", sans-serif;
-    background-color: #dedede;
+    /* background-color: #dedede; */
 }
 
 .weather {
@@ -34,7 +38,7 @@ body {
     width: 100%;
     min-height: 100vh;
     overflow: hidden;
-    padding: 55px 50px;
+    padding: 55px 60px;
 
     background: linear-gradient(
         160deg,
@@ -52,7 +56,6 @@ body {
     bottom: -65px;
     left: -10%;
     border-radius: 50% 50% 0 0;
-
     background: rgba(69, 220, 226, 0.18);
     transform: rotate(-3deg);
 }
@@ -65,7 +68,6 @@ body {
     bottom: -75px;
     left: -5%;
     border-radius: 50% 50% 0 0;
-
     background: rgba(0, 174, 207, 0.15);
     transform: rotate(3deg);
 }
@@ -73,14 +75,12 @@ body {
 .weather__header {
     position: relative;
     z-index: 1;
-
     display: flex;
     direction: ltr;
     justify-content: space-between;
     align-items: center;
-
     width: 100%;
-    color: white;
+    color: var(--color-header);
 }
 
 .weather__date {
@@ -91,18 +91,14 @@ body {
 
 .weather__location {
     direction: rtl;
-
     display: flex;
     align-items: center;
     gap: 10px;
-
-    min-width: 345px;
+    min-width: 400px;
     padding: 10px 18px;
-
     border: 2px solid rgba(255, 255, 255, 0.65);
     border-radius: 40px;
-
-    font-size: 16px;
+    font-size: 24px;
     font-weight: 400;
 }
 
@@ -115,11 +111,9 @@ body {
     font-family: "MyVazirmatn", sans-serif;
     font-size: 16px;
     color: white;
-
     background: transparent;
     border: none;
     outline: none;
-
     text-align: right;
     width: 100%;
 }
@@ -131,25 +125,21 @@ body {
 .weather__current {
     position: relative;
     z-index: 1;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 24px;
-
     width: 300px;
     margin-top: 40px;
-    margin-right: 0;
+    margin-right: 24px;
     margin-left: auto;
-
-    color: white;
+    color: var(--color-header);
     text-align: center;
 }
 
 .weather__icon {
     width: 200px;
     height: 200px;
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -177,9 +167,7 @@ body {
     justify-content: center;
     align-items: center;
     gap: 32px;
-
     margin-top: 2px;
-
     font-size: 16px;
     font-weight: 400;
 }
