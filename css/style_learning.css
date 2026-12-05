@@ -1,0 +1,223 @@
+@font-face {
+    font-family: "MyVazirmatn";
+    src: url("../font/Vazirmatn[wght].woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: "MyVazirmatn", sans-serif;
+}
+
+:root {
+    --bg: #eef3f8;            /* پس‌زمینه صفحه */
+    --surface: #ffffff;       /* پس‌زمینه کارت هر هفته */
+    --text: #1c2a3a;          /* رنگ متن اصلی */
+    --text-soft: #5a6b7d;     /* رنگ متن کم‌اهمیت‌تر */
+    --accent: #1f6fb2;        /* رنگ تأکید: لینک‌ها و خط کنار نکته */
+    --line: #d5dee8;          /* رنگ خط‌ها و حاشیه‌ها */
+    --code-bg: #14233a;       /* پس‌زمینه بلوک کد */
+    --code-text: #e4edf7;     /* رنگ متن بلوک کد */
+    --inline-code-bg: #e3ecf5;/* پس‌زمینه کد درون متن */
+
+    --font-body: "MyVazirmatn", sans-serif;
+    --font-code: Consolas, "Courier New", monospace;
+
+    --radius: 24px;
+
+    --content-width: 900px;   /* حداکثر عرض محتوا */
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.9;
+    padding: 0 1rem 3rem;
+}
+
+/*========================================== لینک برگشت به صفحه اصلی */
+.back-link {
+    text-decoration: none;
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/*============================================ هدر صفحه */
+.page-header {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 2.5rem 0 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.page-header h1 {
+    font-size: 2rem;
+    margin: 0.75rem 0 0.25rem;
+}
+.page-header p {
+    color: var(--text-soft);
+}
+
+/*========================================== کارت هفته اول */
+.journal {
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+.week {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 2rem 1.75rem;
+    margin-bottom: 2rem;              /* فاصله بین هفته ها */
+}
+
+/*============================================= هدر هفته */
+.week-head {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+.week-label {
+    color: var(--accent);
+    font-weight: bold;
+}
+.week-head h2 {
+    font-size: 1.6rem;
+    line-height: 1.5;
+}
+
+/*========================================= محتوای مسئله */
+.topic + .topic {
+    margin-top: 2.25rem;        /* هر تاپیک بعد از تاپیک رو هدف میگیره */
+}
+.topic h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+.topic p,
+.topic ul,
+.topic ol {
+    margin-bottom: 1rem;
+}
+
+/* لیست‌ها: فاصله از راست و عدد فارسی برای لیست شماره‌دار */
+.topic ul,
+.topic ol {
+    padding-inline-start: 2rem;
+}
+
+.topic ul {
+    list-style: disc;
+}
+
+.topic ol {
+    list-style: persian;
+}
+
+.topic li + li {
+    margin-top: 0.35rem;
+}
+
+/* کادر نکته: خط رنگی سمت شروع (راست) */
+.note {
+    background: var(--bg);
+    border-inline-start: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+}
+
+
+/* ---------- ۶. کد ----------
+   کد درون متن: unicode-bidi جلوی به‌هم‌ریختگی کلمات انگلیسی
+   در وسط جمله فارسی را می‌گیرد. */
+code {
+    font-family: var(--font-code);
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.topic p code,
+.topic li code,
+th code {
+    background: var(--inline-code-bg);
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.9em;
+}
+
+/* بلوک کد: همیشه چپ‌چین و با اسکرول افقی برای خط‌های بلند */
+.code-block {
+    direction: ltr;
+    text-align: left;
+    background: var(--code-bg);
+    color: var(--code-text);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.code-block figcaption {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    padding: 0.4rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    color: #9db4cc;
+}
+
+.code-block pre {
+    overflow-x: auto;
+    padding: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* داخل بلوک کد، پس‌زمینه و فاصله کد درون‌متنی لازم نیست */
+.code-block code {
+    background: none;
+    padding: 0;
+}
+
+/* ---------- ۷. جدول مقایسه ---------- */
+/* جدول در موبایل به‌جای شکستن صفحه، اسکرول افقی می‌گیرد */
+.table-wrap {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+
+table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid var(--line);
+    padding: 0.6rem 0.8rem;
+    text-align: right;
+}
+
+th {
+    background: var(--bg);
+}
+
+
+/* ---------- ۸. موبایل ---------- */
+@media (max-width: 600px) {
+    .page-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .week {
+        padding: 1.25rem 1rem;
+    }
+}
