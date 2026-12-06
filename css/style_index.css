@@ -1,0 +1,244 @@
+
+@font-face {
+    font-family: "MyVazirmatn";
+    src: url("../font/Vazirmatn[wght].woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --color-text-primary: #fff;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: "MyVazirmatn", sans-serif;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: "MyVazirmatn", sans-serif;
+}
+
+.weather {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    padding: 60px 60px 0;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(
+        160deg,
+        #1389ad 0%,
+        #20a8cf 48%,
+        #38c8e0 100%
+    );
+}
+
+.weather::before {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 150px;
+    bottom: -65px;
+    left: -10%;
+    border-radius: 50% 50% 0 0;
+    background: rgba(69, 220, 226, 0.18);
+    transform: rotate(-3deg);
+    pointer-events: none;
+}
+
+.weather::after {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 110px;
+    bottom: -75px;
+    left: -5%;
+    border-radius: 50% 50% 0 0;
+    background: rgba(0, 174, 207, 0.15);
+    transform: rotate(3deg);
+    pointer-events: none;
+}
+
+.weather__header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    direction: ltr;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    color: var(--color-text-primary);
+}
+
+.weather__date {
+    direction: rtl;
+    font-size: 24px;
+    font-weight: 300;
+}
+
+.weather__location {
+    direction: rtl;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 400px;
+    padding: 10px 18px;
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    border-radius: 40px;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.weather__location img {
+    width: 24px;
+    height: 24px;
+}
+
+.weather__location input {
+    font-size: 16px;
+    color: var(--color-text-primary);
+    background: transparent;
+    border: none;
+    outline: none;
+    text-align: right;
+    width: 100%;
+}
+
+.weather__location input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.weather__current {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 300px;
+    margin-top: 40px;
+    margin-right: 24px;
+    margin-left: auto;
+    color: var(--color-text-primary);
+    text-align: center;
+    flex: 1;
+}
+
+.weather__icon {
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.weather__icon img {
+    width: 240px;
+    height: 240px;
+    object-fit: contain;
+}
+
+.weather__temperature {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 2;
+}
+
+.weather__condition {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.weather__temperature-range {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    margin-top: 2px;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.weather__temperature-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.weather__footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0 100px 30px 0;
+}
+.weather__footer a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--color-text-primary);
+    transition: color 0.6s;
+}
+.weather__footer a:hover {
+    color:greenyellow;
+}
+
+@media (max-width: 768px) {
+
+    .weather {
+        padding: 30px 20px 0;
+    }
+
+    .weather__header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .weather__location {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .weather__date {
+        font-size: 18px;
+    }
+
+    .weather__current {
+        width: 100%;
+        margin: 30px 0 0;
+    }
+
+    .weather__icon {
+        width: 160px;
+        height: 160px;
+    }
+
+    .weather__icon img {
+        width: 190px;
+        height: 190px;
+    }
+
+    .weather__temperature {
+        font-size: 30px;
+    }
+
+    .weather__footerfooter {
+        padding: 0 10px 25px 0;
+    }
+}

@@ -6,114 +6,133 @@
 
 Click the link above to explore the live version of the project.
 
-# Week Zero: The `defer` Attribute in JavaScript
+# Weather App
 
-## 1. The Problem
+A simple weather application built with HTML, CSS, and JavaScript. This project is part of my JavaScript learning journey, where I practice web development concepts and document what I learn week by week.
 
-The browser reads an HTML file from top to bottom. A page is built from two parts:
+## Project Overview
 
-- **HTML:** the skeleton of the page (buttons, headings, forms)
-- **JavaScript:** the behavior of the page (clicks, showing messages)
+Weather App is a simple interface designed to display weather information, including:
 
-If the `script` tag is inside `head`:
+- City name
+- Current temperature
+- Weather condition
+- Minimum temperature
+- Maximum temperature
 
-```html
-<head>
-    <script src="script.js"></script>
-</head>
+The project currently uses static JavaScript data to display weather information. It will be developed further as I learn new JavaScript concepts.
+
+## Project Structure
+
+```text
+weather-app/
+│
+├── css/
+│   ├── reset.css
+│   ├── style_index.css
+│   └── style_learning.css
+│
+├── font/
+│   └── Vazirmatn[wght].woff2
+│
+├── js/
+│   └── app.js
+│
+├── pic/
+│   ├── location.svg
+│   └── weather.svg
+│
+├── index.html
+├── learning.html
+├── LICENSE
+├── README_FA.md
+└── README.md
 ```
 
-The browser downloads and runs the file right there, and stops reading the HTML until it finishes.
+## Technologies Used
 
-Two problems come up:
+- **HTML5:** Structuring the application and learning journal pages.
+- **CSS3:** Styling, layout, Flexbox, CSS variables, and visual design.
+- **JavaScript:** Working with variables, objects, functions, and DOM manipulation.
+- **Vazirmatn:** A local Persian typeface used for typography.
+- **SVG:** Scalable vector graphics for weather and location icons.
+- **Git & GitHub:** Version control and project management.
 
-1. A large file delays the display of the page.
-2. If the script needs an element that has not been created yet, it cannot find it and throws an error.
+## Features
 
-## 2. The Solution: `defer`
+- Simple and clean user interface.
+- Persian language support and right-to-left layout.
+- Local Vazirmatn font integration.
+- Separate CSS files for the main application and learning journal.
+- JavaScript-based rendering of weather information.
+- A dedicated learning journal to document programming concepts and progress.
 
-```html
-<head>
-    <script src="script.js" defer></script>
-</head>
-```
+## Learning Journal
 
-Browser behavior with `defer`:
+The `learning.html` page is dedicated to documenting my JavaScript learning journey.
 
-1. It downloads the JavaScript file **at the same time** as it reads the HTML.
-2. It does **not** stop reading the HTML for the download.
-3. It postpones running the script until **after the HTML is fully parsed**.
-4. It runs multiple `defer` scripts **in the order they are written**.
+Each week contains explanations, examples, practical applications, and important notes about the concepts I have studied.
 
-> **Note:** `defer` scripts run before the `DOMContentLoaded` event.
+### Week 0 — JavaScript Script Loading
 
-## 3. Example
+**Topic: The `defer` Attribute**
 
-**index.html**
+- How browsers process HTML and JavaScript.
+- Problems caused by loading scripts inside the `<head>` without `defer`.
+- How the `defer` attribute works.
+- Downloading JavaScript while HTML is being parsed.
+- Executing deferred scripts after HTML parsing is complete.
+- Execution order of multiple deferred scripts.
+- The relationship between `defer` and `DOMContentLoaded`.
+- Comparing `defer` with placing scripts at the end of the `<body>`.
+- Understanding the difference between `defer` and `async`.
 
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Learning defer</title>
-    <script src="script.js" defer></script>
-</head>
-<body>
+### Week 1 — JavaScript Fundamentals and DOM Manipulation
 
-    <button id="myButton">Click me</button>
+**Topics: Working with Data, Functions, and the DOM**
 
-</body>
-</html>
-```
+- Connecting external JavaScript files to HTML using `defer`.
+- Using `console.log()` for debugging and testing.
+- Declaring variables and working with JavaScript data.
+- Creating and using JavaScript objects.
+- Accessing object properties.
+- Defining and calling functions.
+- Understanding function parameters and arguments.
+- Selecting HTML elements using `document.querySelector()`.
+- Changing element content using `textContent`.
+- Updating input values using the `value` property.
+- Using functions to separate data from presentation.
+- Passing objects to functions.
+- Rendering weather information dynamically.
 
-**script.js**
+**Practical Application:**
 
-```javascript
-const button = document.getElementById("myButton");
+Implementing the `renderCurrent(data)` function to display weather information from a JavaScript object in the HTML document.
 
-button.addEventListener("click", function () {
-    alert("Hello!");
-});
-```
+## Project Goals
 
-Execution steps:
+- Strengthen my understanding of JavaScript fundamentals.
+- Practice writing clean and organized code.
+- Understand how JavaScript interacts with HTML elements.
+- Apply newly learned concepts to a practical project.
+- Gradually improve the application as my programming skills develop.
+- Maintain clear documentation of my learning progress.
 
-1. The browser downloads `script.js` but holds off running it.
-2. The HTML is read to the end and the button is created.
-3. The script runs, finds the button, and attaches the click event to it.
-4. When the button is clicked, the message `Hello!` is displayed.
+## Future Improvements
 
-**Without `defer`** (script inside `head`): the code runs before the button is created, the value of `button` is `null`, and `addEventListener` throws an error.
+The following features are planned for future development as I learn the required concepts:
 
-## 4. `defer` in the Head or the Script at the End of `body`?
+- Integrating a real weather API.
+- Searching for weather information by city.
+- Handling user input and events.
+- Displaying dynamic weather information.
+- Improving responsive design.
+- Handling errors and loading states.
 
-The second approach is to place the script right before `</body>`:
+## License
 
-```html
-<body>
+This project is licensed under the terms of the MIT License. See the [LICENSE](LICENSE) file for details.
 
-    <button id="myButton">Click me</button>
+---
 
-    <script src="script.js"></script>
-</body>
-```
-
-This also works, because the button was created before the script.
-
-| Feature | `defer` in `head` | Script at the end of `body` |
-|---|---|---|
-| Download start | At the same time as reading the HTML | When the browser reaches the script tag |
-| HTML stops during download | No | Yes |
-| Execution time | After the HTML is fully parsed | When the browser reaches the script tag |
-| Access to elements | All elements of the page | Elements placed above the script |
-| Execution order of multiple scripts | Preserved | In the order written on the page |
-
-**Speed difference:** With `defer`, the download starts from the beginning and happens at the same time as reading the HTML. With the end-of-`body` approach, the download starts later. The size of this difference depends on file size and network speed.
-
-## 5. Important Notes
-
-- `defer` only affects **external** scripts (with `src`) and has no effect on inline scripts.
-- If the script needs page elements, `defer` in `head` is a suitable choice.
-- A script at the end of `body` is also a valid approach, but its download starts later.
-- If the execution order of multiple files matters, `defer` preserves the order. `async` does **not** guarantee this.
+**Note:** This project is continuously evolving as part of my web development learning journey.
