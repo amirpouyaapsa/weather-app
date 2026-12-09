@@ -163,19 +163,22 @@ function showWeather(city) {
     });
 }
 
+cityInput.addEventListener("click", function () {
+    cityInput.dispatchEvent(new Event("input"));
+});
+
 cityInput.addEventListener("input", function () {
     const text = cityInput.value.trim();
 
-    if (text === "") {
-        suggestionsList.hidden = true;
-        return;
-    }
+    // if (text === "") {
+    //     suggestionsList.hidden = true;
+    //     return;
+    // }
 
     const results = cities
         .filter(function (city) {
             return city.startsWith(text);
-        })
-        .slice(0, 4);
+        });
 
     if (results.length === 0) {
         suggestionsList.hidden = true;
