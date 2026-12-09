@@ -121,7 +121,7 @@ const tehran = {
   ]
 };
 
-const cities = ["مشهد", "تهران", "شیراز", "تبریز", "اصفهان", "شیروان", "شیرگاه", "شیرود"];
+const cities = ["مشهد", "تهران"];
 const weatherData = {
   "مشهد": mashhad,
   "تهران": tehran
