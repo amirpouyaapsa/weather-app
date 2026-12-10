@@ -239,7 +239,7 @@ body {
 .weather__forecast {
     position: absolute;
     z-index: 1;
-    top: 200px;
+    top: 150px;
     left: 60px;
     width: 60%;
     padding: 20px 40px;
@@ -298,7 +298,7 @@ body {
     display: flex;
     justify-content: flex-start;
     width: 100%;
-    padding: 0 100px 30px 0;
+    padding: 0 130px 30px 0;
 }
 .weather__footer a {
     display: inline-block;
@@ -366,6 +366,7 @@ body {
     }
 
     .weather__footer {
-        padding: 0 10px 25px 0;
+        justify-content: center;
+        padding: 25px 0 25px;
     }
 }
