@@ -25,37 +25,58 @@ The project currently uses static JavaScript data to display weather information
 
 ```text
 weather-app/
+├── assets/
+│   ├── font/
+│   │   └── Vazirmatn[wght].woff2
+│   └── images/
+│       ├── ui/
+│       │   ├── calendar.svg
+│       │   ├── close.svg
+│       │   ├── header_learning.jpeg
+│       │   ├── location_blue.svg
+│       │   ├── location.svg
+│       │   ├── spinner_animated.svg
+│       │   └── waves.svg
+│       └── weather/
+│           ├── cloudy/
+│           │   ├── cloud.svg
+│           │   └── fog.svg
+│           ├── day/
+│           │   ├── sun_cloud.svg
+│           │   └── sun.svg
+│           ├── night/
+│           │   ├── moon_cloud.svg
+│           │   ├── moon_stars.svg
+│           │   └── moon.svg
+│           ├── rain/
+│           │   ├── cloud_angled_rain.svg
+│           │   ├── cloud_big_rain.svg
+│           │   ├── cloud_little_rain.svg
+│           │   ├── cloud_mid_rain.svg
+│           │   ├── moon_cloud_angled_rain.svg
+│           │   ├── moon_cloud_big_rain.svg
+│           │   ├── moon_cloud_little_rain.svg
+│           │   └── moon_cloud_mid_rain.svg
+│           ├── snow/
+│           │   ├── big_snow_little_snow.svg
+│           │   ├── cloud_little_snow.svg
+│           │   ├── cloud_mid_snow.svg
+│           │   ├── cloud_snow.svg
+│           │   ├── moon_cloud_little_snow.svg
+│           │   ├── moon_cloud_mid_snow.svg
+│           │   └── moon_cloud_snow.svg
+│           └── storm/
+│               ├── cloud_3_zap.svg
+│               ├── cloud_hailstones.svg
+│               ├── cloud_zap.svg
+│               ├── moon_cloud_hailstones.svg
+│               └── moon_cloud_zap.svg
 ├── css/
 │   ├── reset.css
 │   ├── style_index.css
 │   └── style_learning.css
-├── font/
-│   └── Vazirmatn[wght].woff2
 ├── js/
 │   └── app.js
-├── pic/
-│   ├── 01_location.svg
-│   ├── 02_XVector.svg
-│   ├── 03_location_blue.svg
-│   ├── 04_calender.svg
-│   ├── 05_waves.svg
-│   ├── 06_spinner_animated.svg
-│   ├── 07_header_learning.jpeg
-│   ├── big_rain_drops.svg
-│   ├── cloud.svg
-│   ├── fog.svg
-│   ├── moon_cloud_angled_rain.svg
-│   ├── moon_cloud_little_rain.svg
-│   ├── moon_cloud_zap.svg
-│   ├── moon_cloud.svg
-│   ├── moon_stars.svg
-│   ├── moon.svg
-│   ├── snow.svg
-│   ├── sun_cloud_angled_rain.svg
-│   ├── sun_cloud_little_rain.svg
-│   ├── sun_cloud.svg
-│   ├── sun.svg
-│   └── zaps.svg
 ├── index.html
 ├── learning.html
 ├── LICENSE
